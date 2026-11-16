@@ -115,15 +115,15 @@
       <p class="motto reveal">Measuring from afar.</p>
       <span class="eyebrow reveal">TeleMetra Retail &middot; Home &middot; Auto &middot; Boat &middot; Business</span>
       <h1 class="reveal">Protect your home, your family, and everything you own.</h1>
-      <p class="lede reveal">Start with a home quote in seconds, then let a real broker handle the rest. One place for your home, your car, your boat, and your business.</p>
+      <p class="lede reveal">Start with your address for a home quote, and a real broker handles the rest. One place for your home, your car, your boat, and your business.</p>
       <div class="quotebox reveal">
-        <div class="qb-head">Get a home quote in under 10 seconds</div>
-        <div class="qb-sub">Just your address. No forms, no phone calls.</div>
+        <div class="qb-head">Get a home quote</div>
+        <div class="qb-sub">Just your address to start. No long forms.</div>
         <form class="qb-form" id="qbForm">
           <input id="qbAddr" type="text" placeholder="Enter your home address" autocomplete="street-address" aria-label="Home address" required>
           <button type="submit" class="btn btn-gold">Get my quote <span class="arrow">&rarr;</span></button>
         </form>
-        <div class="qb-note" id="qbNote">Instant home quotes from your address.</div>
+        <div class="qb-note" id="qbNote">Your address goes straight to our team.</div>
       </div>
       <div class="heronote reveal"><span>Home &amp; auto</span><span>Boat &amp; RV</span><span>Business</span><span>A real broker behind every policy</span></div>
     </div>
@@ -141,10 +141,10 @@
 
   <section class="whys">
     <div class="wrap">
-      <div class="sec-head reveal"><span class="eyebrow">Why TeleMetra</span><h2>Instant quotes. Real people.</h2></div>
+      <div class="sec-head reveal"><span class="eyebrow">Why TeleMetra</span><h2>Simple quotes. Real people.</h2></div>
       <div class="why-grid">
-        <div class="why reveal"><div class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg></div><h3>A quote in seconds</h3><p>Enter your address and get a home quote in under 10 seconds. No forms, no waiting on hold.</p></div>
-        <div class="why reveal"><div class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/></svg></div><h3>A real broker behind it</h3><p>Instant quotes, but a real person handling your policy, your renewals, and your claims.</p></div>
+        <div class="why reveal"><div class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg></div><h3>Start with your address</h3><p>Send us your address and we will work up your home quote. No long forms, no waiting on hold.</p></div>
+        <div class="why reveal"><div class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/></svg></div><h3>A real broker behind it</h3><p>Simple to start, with a real person handling your policy, your renewals, and your claims.</p></div>
         <div class="why reveal"><div class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 11l9-7 9 7"/><path d="M5 10v9a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-9"/></svg></div><h3>Everything in one place</h3><p>Home, auto, boat, and business, all with one broker who actually knows you.</p></div>
       </div>
     </div>
@@ -155,7 +155,7 @@
       <div class="cta-card reveal">
         <span class="eyebrow">Ready when you are</span>
         <h2>Let's protect what matters.</h2>
-        <p>Start with your address for an instant home quote, or reach out and we'll take it from there.</p>
+        <p>Start with your address for a home quote, or reach out and we'll take it from there.</p>
         <a class="btn btn-gold" href="#quote">Get my quote <span class="arrow">&rarr;</span></a>
       </div>
     </div>
@@ -174,5 +174,5 @@
   (function(){var img=document.querySelector('.pagebg-img');if(!img)return;function upd(){var vh=window.innerHeight,range=Math.max(0,img.offsetHeight-vh),h=document.documentElement.scrollHeight-vh,p=h>0?Math.min(1,Math.max(0,window.scrollY/h)):0;img.style.transform='translate3d(0,'+(-(p*range)).toFixed(1)+'px,0)';}var raf=null;function onS(){if(!raf)raf=requestAnimationFrame(function(){upd();raf=null;});}window.addEventListener('scroll',onS,{passive:true});window.addEventListener('resize',onS);if(img.complete)upd();else img.addEventListener('load',upd);upd();})();
   (function(){var bar=document.querySelector('header.bar');if(!bar)return;function onS(){bar.classList.toggle('solid',window.scrollY>60);}window.addEventListener('scroll',onS,{passive:true});onS();})();
   (function(){var els=document.querySelectorAll('.reveal');function showAll(){els.forEach(function(e){e.classList.add('in')});}if(!('IntersectionObserver'in window)||window.matchMedia('(prefers-reduced-motion: reduce)').matches){showAll();return;}var fired=false;var io=new IntersectionObserver(function(en){fired=true;en.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{threshold:.08,rootMargin:'0px 0px -6% 0px'});els.forEach(function(e){io.observe(e)});setTimeout(function(){if(!fired)showAll();},2500);})();
-  (function(){var f=document.getElementById('qbForm');if(!f)return;f.addEventListener('submit',function(e){e.preventDefault();var a=document.getElementById('qbAddr').value.trim();var note=document.getElementById('qbNote');if(!a){return;}note.innerHTML='<span class="qb-done">Thanks! Our instant quoting is being connected. We\'ll have your quote for '+a.replace(/[<>]/g,'')+' right over.</span>';});})();
+  (function(){var f=document.getElementById('qbForm');if(!f)return;f.addEventListener('submit',function(e){e.preventDefault();var a=document.getElementById('qbAddr').value.trim();var note=document.getElementById('qbNote');if(!a){return;}var to='rich@telemetrarisk.com,stephen@telemetrarisk.com,payton@telemetrarisk.com';var body='Home quote request\nHome address: '+a+'\n\nYour name:\nBest phone number:\n';var mailto='mailto:'+to+'?subject='+encodeURIComponent('Home quote request: '+a)+'&body='+encodeURIComponent(body);note.textContent='';var t=document.createElement('span');t.className='qb-done';t.textContent='Your email is ready to send. Add your name and phone, then hit send. ';var l=document.createElement('a');l.href=mailto;l.textContent='Open the email';t.appendChild(l);note.appendChild(t);window.location.href=mailto;});})();
 </script>

@@ -172,8 +172,22 @@
   @media(max-width:400px){.cta-contact .btn,.rich-contact .btn{width:100%}}
   .stepnote{font-size:.95rem;color:#33405A;margin-top:6px;line-height:1.45}
   /* Stats: four tiles (Payton 12/1 adds 100+ combined). */
-  .statsrow{grid-template-columns:1fr 1fr;max-width:600px;margin:0 auto;gap:30px 36px}
-  @media(max-width:520px){.statsrow{gap:24px 18px}.stat b{font-size:2.1rem}}
+  /* Stats band (Payton 12/1): one light panel, four equal columns, hairline dividers, one shared headline size. */
+  .statsrow{grid-template-columns:repeat(4,minmax(0,1fr));gap:0;max-width:1000px;margin:0 auto;padding:26px 8px;
+    background:rgba(255,255,255,.86);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-radius:18px;
+    box-shadow:0 20px 50px -30px rgba(10,39,72,.45),0 0 0 1px rgba(10,39,72,.06);align-items:start}
+  .statsrow .stat{padding:4px 18px;border-left:1px solid rgba(10,39,72,.14);display:flex;flex-direction:column;align-items:center}
+  .statsrow .stat:first-child{border-left:none}
+  .statsrow .stat b{font-size:clamp(1.7rem,2.5vw,2.25rem);line-height:1.15;height:1.15em;white-space:nowrap;text-shadow:none}
+  .statsrow .stat span{font-size:14px;line-height:1.45;margin-top:10px;max-width:none;text-shadow:none;color:#33405A;font-weight:600}
+  @media(max-width:760px){
+    /* Phone: a stacked list, headline left in a fixed column, caption right, hairlines between rows. */
+    .statsrow{grid-template-columns:1fr;padding:6px 18px}
+    .statsrow .stat{display:grid;grid-template-columns:136px 1fr;align-items:center;column-gap:14px;padding:16px 0;border-left:none;border-top:1px solid rgba(10,39,72,.14);text-align:left}
+    .statsrow .stat:first-child{border-top:none}
+    .statsrow .stat b{font-size:1.55rem;height:auto}
+    .statsrow .stat span{font-size:14px;margin-top:0}
+  }
   /* "And more": the web page's longer list under the sheet's ten (Payton 12/1). */
   .more-head{text-align:center;font-family:var(--display);font-size:clamp(1.3rem,2.4vw,1.6rem);color:var(--ink);margin:46px auto 22px;text-shadow:0 0 10px rgba(255,255,255,.95)}
   /* One continuous page from What we place into the closing band (Payton 12/1). */

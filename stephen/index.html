@@ -313,6 +313,7 @@
           <span class="eyebrow" style="justify-content:center">Request received</span>
           <h3 id="qfDoneHead">Thank you.</h3>
           <p>Stephen has your request and will be in touch. If you think of anything else, just reply to our message when we reach out.</p>
+          <p id="qfNoLic" style="display:none;margin-top:10px;font-size:14px;color:var(--muted)">One note: we are not licensed in your state yet, so we may not be able to quote this one. We will tell you either way.</p>
         </div>
       </div>
       
@@ -410,13 +411,13 @@
       if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val('email')))return fail('Please check your email address.',f.elements.email);
       if(val('phone').replace(/\D/g,'').length<10)return fail('Please add a phone number we can reach you on.',f.elements.phone);
       if(!document.getElementById('qfConsent').checked)return fail('Please tick the box so we can contact you about your quote.',document.getElementById('qfConsent'));
-      var data={street:val('street'),city:val('city'),state:val('state'),zip:val('zip'),coverage:cov,first_name:val('first_name'),last_name:val('last_name'),email:val('email'),phone:val('phone'),contact_pref:(f.querySelector('input[name=contact_pref]:checked')||{}).value||'',notes:val('notes'),consent:true,consent_text:document.getElementById('qfConsentText').textContent,page:location.pathname,website:val('website'),elapsed:Date.now()-t0};
+      var data={street:val('street'),city:val('city'),state:val('state'),zip:val('zip'),coverage:cov,first_name:val('first_name'),last_name:val('last_name'),email:val('email'),phone:val('phone'),contact_pref:(f.querySelector('input[name=contact_pref]:checked')||{}).value||'',notes:val('notes'),consent:true,consent_text:document.getElementById('qfConsentText').textContent,page:location.pathname,src:(new URLSearchParams(location.search).get('src')||'').slice(0,30),website:val('website'),elapsed:Date.now()-t0};
       var groups={Home:['home_type','home_use','home_year','home_sqft','home_renewal'],Auto:['auto_vehicles','auto_drivers','auto_renewal'],Boat:['boat_desc'],Business:['biz_name','biz_what','biz_years','biz_employees','biz_revenue','biz_payroll','biz_space','biz_sqft']};
       cov.forEach(function(k){(groups[k]||[]).forEach(function(n){data[n]=val(n);});});if(cov.indexOf('Business')>=0)data.biz_cov=[].slice.call(f.querySelectorAll('input[name=biz_cov]:checked')).map(function(c){return c.value;});
       send.disabled=true;send.firstChild.textContent='Sending... ';
       fetch('/api/quote',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(data)})
-        .then(function(r){return r.json().catch(function(){return {ok:false};}).then(function(j){if(!r.ok||!j.ok)throw new Error(j.error||'failed');});})
-        .then(function(){document.getElementById('qfWrap').style.display='none';document.getElementById('qfDoneHead').textContent='Thank you, '+data.first_name+'.';document.getElementById('qfDone').classList.add('show');document.getElementById('qbBox').scrollIntoView({behavior:'smooth',block:'center'});})
+        .then(function(r){return r.json().catch(function(){return {ok:false};}).then(function(j){if(!r.ok||!j.ok)throw new Error(j.error||'failed');return j;});})
+        .then(function(j){if(j.licensed===false){document.getElementById('qfNoLic').style.display='block';}document.getElementById('qfWrap').style.display='none';document.getElementById('qfDoneHead').textContent='Thank you, '+data.first_name+'.';document.getElementById('qfDone').classList.add('show');document.getElementById('qbBox').scrollIntoView({behavior:'smooth',block:'center'});})
         .catch(function(){send.disabled=false;send.firstChild.textContent='Send my quote request ';fail('We could not send this just now. Please try again in a minute, or email stephen@telemetrarisk.com and we will take it from there.');});
     });
   })();
